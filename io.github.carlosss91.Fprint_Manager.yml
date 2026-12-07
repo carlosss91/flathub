@@ -25,7 +25,7 @@ modules:
       append-path: /run/build/fprint-manager/flutter/bin:/usr/lib/sdk/llvm20/bin
     build-commands:
       - flutter config --no-analytics
-      - flutter pub get --offline
+      - FLUTTER_ROOT=/run/build/fprint-manager/flutter dart pub get --offline
       - flutter build linux --release --no-pub
       - mkdir -p /app/lib/fprint_manager /app/bin /app/share/applications /app/share/metainfo /app/share/icons/hicolor/scalable/apps
       - cp -a build/linux/x64/release/bundle/* /app/lib/fprint_manager/
